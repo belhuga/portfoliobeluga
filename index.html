@@ -441,7 +441,7 @@ body.is-gated { overflow: hidden; }
 <script>
 /* ===== Switches ===== */
 var EMBED = true;             /* true = real videos play. false = placeholders only. */
-var MUSIC_SRC = "videos/spadestars-minecraft-song-126368.mp3";  /* background music file (relative to this page) */
+var MUSIC_SRC = "music.mp3";  /* background music file (same folder as this page) */
 var VIDEO_DEFAULT_VOLUME = 0.35;
 /* Opened straight from disk (file://), YouTube refuses to embed (error 153, no HTTP referrer).
    In that case the cards play the local MP4s pointed by data-local instead. Add ?local=1 to test it over http. */
@@ -963,17 +963,17 @@ if (EMBED) (function () {
 </script>
 
 <script>
-/* ===== Sound effects (files in the "Sfx para o site" folder) ===== */
+/* ===== Sound effects (files in the same folder as this page) ===== */
 (function () {
   var SRC = {
-    start: { file: encodeURI("Sfx para o site/Button start.mp3"), vol: 0.75 },
-    social: { file: encodeURI("Sfx para o site/click ui pra quando passar em cima das redes sociais.mp3"), vol: 0.55 },  /* sharp peak, kept lower */
-    video: { file: encodeURI("Sfx para o site/sfx quando passar em cima dos videos.mp3"), vol: 0.52 },
-    pause: { file: encodeURI("Sfx para o site/ui-sound-off-270300.mp3"), vol: 1 }   /* only when the visitor pauses the music by hand (the file is quiet) */
+    start: { file: "sfx-start.mp3", vol: 0.75 },
+    social: { file: "sfx-social.mp3", vol: 0.55 },  /* sharp peak, kept lower */
+    video: { file: "sfx-video.mp3", vol: 0.52 },
+    pause: { file: "sfx-pause.mp3", vol: 1 }   /* only when the visitor pauses the music by hand (the file is quiet) */
   };
   var base = {};
   Object.keys(SRC).forEach(function (k) {
-    var a = new Audio(); a.preload = "auto"; a.src = SRC[k].file; base[k] = a;
+    var a = new Audio(); a.preload = "auto"; a.addEventListener("error", function () { if (window.console) console.warn("Sound effect file not found: " + SRC[k].file); }); a.src = SRC[k].file; base[k] = a;
   });
   function play(name) {
     var cfg = SRC[name], b = base[name]; if (!cfg || !b) return;
